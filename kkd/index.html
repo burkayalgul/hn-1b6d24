@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>KKD – Ezber Kontrol</title>
+<title>Ek Notlar – Ezber Kontrol</title>
 <meta name="theme-color" content="#0f5a3e">
 <style>
 :root{--yesil:#0f5a3e;--yesil2:#e7f3ec;--zemin:#f4f5f2;--kart:#fff;--yazi:#1d232b;--soluk:#68717b;--cizgi:#dde2dc;--dogru:#1a7f37;--dogruz:#dafbe1;--yanlis:#cf222e;--yanlisz:#ffebe9;--sari:#d4a72c}
@@ -54,7 +54,7 @@ h2.bolum{font-size:15px;color:var(--yesil);margin:18px 0 8px}
 </head>
 <body>
 <header><div class="ust">
-  <h1><a href="#">KKD · Ezber Kontrol</a><small>Kişisel koruyucu donanımlar notu · soru sor, işaretle, dışa aktar</small></h1>
+  <h1><a href="#">Ek Notlar · Ezber Kontrol</a><small>Fotoğrafla gelen el notları · soru sor, işaretle, dışa aktar</small></h1>
   <div class="sayac"><span id="sD">✓ 0</span><span id="sY">✗ 0</span><span id="sK">0 kaldı</span></div>
   <button class="btn" id="disa">⇩ Dışa aktar (Excel)</button>
   <button class="btn ikincil" id="sifir">Sıfırla</button>
@@ -79,12 +79,12 @@ const TUM=EL.flatMap(s=>s.q.map((q,i)=>({...q,sayfa:s.p,konu:s.b,sira:i+1})));
 const $=id=>document.getElementById(id);
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function sayac(){let d=0,y=0;TUM.forEach(q=>{const s=SON[q.id];if(s&&s.s==='D')d++;else if(s&&s.s==='Y')y++});$('sD').textContent='✓ '+d;$('sY').textContent='✗ '+y;$('sK').textContent=(TUM.length-d-y)+' kaldı'}
-function adSayfa(p){return 'KKD notu'}
+function adSayfa(p){return 'Not '+parseInt(p.slice(2))}
 function dizin(){
   const grup=(h)=>EL.filter(s=>s.p[0]===h).map(s=>{let d=0,y=0;s.q.forEach(q=>{const r=SON[q.id];if(r&&r.s==='D')d++;if(r&&r.s==='Y')y++});const n=s.q.length;
     return `<a class="sk" href="#${s.p}"><b>${adSayfa(s.p)}</b><span>${esc(s.b)}</span><i>${n} soru · ✓${d} ✗${y}</i><div class="bar"><div class="d" style="width:${d/n*100}%"></div><div class="y" style="width:${y/n*100}%"></div></div></a>`}).join('');
   $('ana').innerHTML=`<div class="kilavuz">Handenur'un kendi notları. Bir sayfayı aç, notun üstündeki sarı <b>?</b> simgesine dokun: soru açılır. Cevabını dinle, <b>Cevabı göster</b>'e bas, sonra <b>✓ Doğru</b> ya da <b>✗ Yanlış</b> işaretle. İşaretler bu cihazda saklanır. Bitince üstteki <b>Dışa aktar</b> düğmesi Excel'de açılan bir dosya indirir.</div>
-  <h2 class="bolum">KKD notu</h2><div class="grid">${grup('k')}</div>`;
+  <h2 class="bolum">Notlar</h2><div class="grid">${grup('k')}</div>`;
   window.scrollTo(0,0);
 }
 let AKTIF=null, SAYFA=null;
@@ -121,7 +121,7 @@ document.addEventListener('keydown',e=>{if($('pop').style.display!=='block')retu
 function csvHucre(v){v=String(v??'').replace(/[\t\r\n]+/g,' ');return /"/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 $('disa').onclick=()=>{
   const satir=[['Not','Sayfa','Konu','Soru no','Soru','Nottaki cevap','Sonuç','İşaretlenme']];
-  TUM.forEach(q=>{const r=SON[q.id];satir.push(['KKD',parseInt(q.sayfa.slice(2)),q.konu,q.sira,q.s,q.c,r?(r.s==='D'?'Doğru':'Yanlış'):'Sorulmadı',r?new Date(r.t).toLocaleString('tr-TR'):''])});
+  TUM.forEach(q=>{const r=SON[q.id];satir.push(['Ek not',parseInt(q.sayfa.slice(2)),q.konu,q.sira,q.s,q.c,r?(r.s==='D'?'Doğru':'Yanlış'):'Sorulmadı',r?new Date(r.t).toLocaleString('tr-TR'):''])});
   const metin='\ufeff'+satir.map(s=>s.map(csvHucre).join('\t')).join('\r\n');
   const buf=new Uint8Array(metin.length*2);for(let i=0;i<metin.length;i++){const c=metin.charCodeAt(i);buf[2*i]=c&255;buf[2*i+1]=c>>8}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'text/csv;charset=utf-16le'}));
