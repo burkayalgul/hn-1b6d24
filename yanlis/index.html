@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Yanlışlar – Şıklı Tekrar</title>
+<meta name="theme-color" content="#7a2e1f">
+<style>
+:root{--ana:#7a2e1f;--ana2:#fbeee9;--zemin:#f4f3f0;--kart:#fff;--yazi:#1d232b;--soluk:#68717b;--cizgi:#e0ddd6;--dogru:#1a7f37;--dogruz:#dafbe1;--yanlis:#cf222e;--yanlisz:#ffebe9;--sari:#d4a72c}
+*{box-sizing:border-box}html,body{margin:0}
+body{overflow-x:hidden;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.45;-webkit-text-size-adjust:100%}
+body.acik{padding-bottom:62vh}
+body.acik .ust h1 small,body.acik #sifir,body.acik #disa{display:none}body.acik .ust h1{flex:1 1 auto}body.acik header{padding:7px 14px}
+header{position:sticky;top:0;z-index:20;background:var(--ana);color:#fff;padding:9px 14px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ust{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1000px;margin:0 auto}
+.ust h1{font-size:16px;margin:0;flex:1 1 100%}.ust h1 a{color:#fff;text-decoration:none}.ust h1 small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.btn{border:0;border-radius:9px;padding:8px 12px;font:600 14px inherit;font-family:inherit;cursor:pointer;background:#fff;color:var(--ana)}
+.btn.ikincil{background:rgba(255,255,255,.15);color:#fff}
+.sayac{display:flex;gap:6px;font-size:13px;font-weight:600}.sayac span{background:rgba(255,255,255,.15);border-radius:20px;padding:3px 9px}
+main{max-width:1000px;margin:0 auto;padding:12px 12px 40px}
+.kilavuz{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sk{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:10px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px}
+.sk b{font-size:13px;color:var(--ana)}.sk span{font-size:14px}.sk i{font-style:normal;font-size:12px;color:var(--soluk)}
+.bar{height:5px;border-radius:5px;background:#eceae5;overflow:hidden;display:flex}.bar .d{background:var(--dogru)}.bar .y{background:var(--yanlis)}
+h2.bolum{font-size:15px;color:var(--ana);margin:18px 0 8px}
+.nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.nav .btn{background:var(--kart);border:1px solid var(--cizgi)}
+.nav select{flex:1 1 0;width:0;min-width:0;padding:8px;border-radius:9px;border:1px solid var(--cizgi);font:15px inherit;font-family:inherit;background:var(--kart)}
+.sayfa{position:relative;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sayfa img{display:block;width:100%;height:auto}
+.vurgu{position:absolute;border:2px solid #2f6fdb;background:rgba(47,111,219,.12);border-radius:6px;pointer-events:none;display:none}
+.im{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--sari);color:#1d232b;font:700 12px/24px inherit;font-family:inherit;text-align:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.4);padding:0;opacity:.95}
+.im.yeni{background:#8250df;color:#fff}
+.im.D{background:var(--dogru);color:#fff}.im.Y{background:var(--yanlis);color:#fff}
+.im.aktif{outline:3px solid #2f6fdb;outline-offset:1px;z-index:2}
+.liste{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.lq{background:var(--kart);border:1px solid var(--cizgi);border-left:4px solid var(--sari);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:15px}
+.lq.yeni{border-left-color:#8250df}.lq.D{border-left-color:var(--dogru)}.lq.Y{border-left-color:var(--yanlis)}.lq small{color:var(--soluk)}
+.etiket{font-size:11px;background:#efe7fb;color:#6639ba;border-radius:5px;padding:1px 6px;margin-left:4px}
+.pop{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:620px;max-height:60vh;overflow-y:auto;background:var(--kart);border-radius:16px 16px 0 0;z-index:41;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 24px rgba(0,0,0,.25);border-top:4px solid var(--ana)}
+.pop .no{font-size:12px;color:var(--soluk);display:flex;justify-content:space-between;gap:8px}
+.pop .soru{font-size:17px;font-weight:650;margin:5px 0 10px}
+.sik{display:flex;flex-direction:column;gap:7px}
+.sik button{text-align:left;border:1.5px solid var(--cizgi);background:#fafaf8;border-radius:10px;padding:9px 11px;font:15px/1.35 inherit;font-family:inherit;color:inherit;cursor:pointer;display:flex;gap:8px}
+.sik button b{color:var(--soluk);min-width:16px}
+.sik button.dogru{border-color:var(--dogru);background:var(--dogruz)}.sik button.yanlis{border-color:var(--yanlis);background:var(--yanlisz)}
+.sik button:disabled{cursor:default;color:inherit}
+.sonuc{margin-top:8px;font-size:14px;font-weight:600;display:none}.sonuc.D{color:var(--dogru)}.sonuc.Y{color:var(--yanlis)}
+.alt{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:6px}
+.alt .btn{background:#f1efea;color:var(--yazi);font-weight:600}.alt .ileri{background:var(--ana);color:#fff;flex:1}
+.alt .kucuk{background:none;color:var(--soluk);font-weight:500;padding:6px 4px}
+.onay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;background:rgba(0,0,0,.4);padding:16px}
+.onay div{background:var(--kart);border-radius:14px;padding:16px;max-width:360px}.onay p{margin:0 0 12px}.onay .sira{display:flex;gap:8px;justify-content:flex-end}.onay .btn{border:1px solid var(--cizgi)}
+</style>
+</head>
+<body>
+<header><div class="ust">
+  <h1><a href="#">Yanlışlar · Şıklı Tekrar</a><small>8 Aralık ezberinde yanlış yapılanlar + çevresinden yeni sorular</small></h1>
+  <div class="sayac"><span id="sD">✓ 0</span><span id="sY">✗ 0</span><span id="sK">0 kaldı</span></div>
+  <button class="btn" id="disa">⇩ Dışa aktar (Excel)</button>
+  <button class="btn ikincil" id="sifir">Sıfırla</button>
+</div></header>
+<main id="ana"></main>
+<div class="pop" id="pop" role="dialog" aria-modal="false">
+  <div class="no"><span id="pNo"></span><span id="pKonu"></span></div>
+  <div class="soru" id="pSoru"></div>
+  <div class="sik" id="pSik"></div>
+  <div class="sonuc" id="pSonuc"></div>
+  <div class="alt"><button class="btn" id="bOnceki">‹</button><button class="btn ileri" id="bSonraki">Sonraki ›</button><button class="btn kucuk" id="bKapat">Kapat</button></div>
+</div>
+<div class="onay" id="onay"><div><p>Tüm cevaplar silinsin mi? (Önce dışa aktarmak isteyebilirsin.)</p><div class="sira"><button class="btn" id="oHayir">Vazgeç</button><button class="btn" id="oEvet" style="color:#cf222e">Sil</button></div></div></div>
+<script src="veri.js"></script>
+<script>
+const YS=window.YS, ANAH='yanlis-sik-v1';
+let SON={};try{SON=JSON.parse(localStorage.getItem(ANAH)||'{}')}catch(e){}
+const kaydet=()=>{try{localStorage.setItem(ANAH,JSON.stringify(SON))}catch(e){}};
+const TUM=YS.flatMap(s=>s.q.map((q,i)=>({...q,sayfa:s.p,konu:s.b,sira:i+1})));
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const adSayfa=p=>(p[0]==='a'?'isg 1 · s.':'isg 2 · s.')+parseInt(p.slice(2));
+function sayac(){let d=0,y=0;TUM.forEach(q=>{const s=SON[q.id];if(s&&s.s==='D')d++;else if(s&&s.s==='Y')y++});$('sD').textContent='✓ '+d;$('sY').textContent='✗ '+y;$('sK').textContent=(TUM.length-d-y)+' kaldı'}
+function karis(q){let h=0;for(const c of q.id)h=(h*31+c.charCodeAt(0))>>>0;const a=[q.d,...q.o];for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function dizin(){
+  const grup=h=>YS.filter(s=>s.p[0]===h).map(s=>{let d=0,y=0;s.q.forEach(q=>{const r=SON[q.id];if(r&&r.s==='D')d++;if(r&&r.s==='Y')y++});const n=s.q.length;
+    return `<a class="sk" href="#${s.p}"><b>${adSayfa(s.p)}</b><span>${esc(s.b)}</span><i>${n} soru · ✓${d} ✗${y}</i><div class="bar"><div class="d" style="width:${d/n*100}%"></div><div class="y" style="width:${y/n*100}%"></div></div></a>`}).join('');
+  $('ana').innerHTML=`<div class="kilavuz">Sadece 8 Aralık'ta <b>yanlış</b> yapılan sorular var, bu sefer şıklı. <b style="color:#8250df">Mor</b> numaralar seyrek sorulmuş yerlerden eklenen <b>yeni</b> sorular. Bir sayfa aç, numaraya dokun: soru ekranın altında açılır, not da bilginin olduğu yere kayar ve satır mavi çerçeveyle gösterilir. <b>Sonraki</b> bir sonraki soruya (sayfa bitince sonraki sayfaya) geçer.</div>
+  <h2 class="bolum">isg 1 notları</h2><div class="grid">${grup('a')}</div><h2 class="bolum">isg 2 notları</h2><div class="grid">${grup('b')}</div>`;
+  window.scrollTo(0,0);
+}
+let AKTIF=null,SAYFA=null,BEKLE=null;
+function sayfaAc(p){
+  const i=YS.findIndex(s=>s.p===p);if(i<0)return dizin();SAYFA=YS[i];
+  const sec=YS.map(s=>`<option value="${s.p}"${s.p===p?' selected':''}>${adSayfa(s.p)} – ${esc(s.b)}</option>`).join('');
+  $('ana').innerHTML=`<div class="nav"><button class="btn" onclick="git(${i-1})"${i?'':' disabled'}>‹</button><select onchange="location.hash=this.value">${sec}</select><button class="btn" onclick="git(${i+1})"${i<YS.length-1?'':' disabled'}>›</button></div>
+  <div class="sayfa" id="sayfa"><img src="../el/img/${p}.jpg" width="${SAYFA.w}" height="${SAYFA.h}" alt="${adSayfa(p)}"><div class="vurgu" id="vurgu"></div>${SAYFA.q.map((q,k)=>`<button class="im ${q.n?'yeni':''} ${(SON[q.id]||{}).s||''}" id="m-${q.id}" style="left:${q.x*100}%;top:${q.y*100}%" onclick="ac(${k})" aria-label="Soru ${k+1}">${k+1}</button>`).join('')}</div>
+  <div class="liste">${SAYFA.q.map((q,k)=>`<div class="lq ${q.n?'yeni':''} ${(SON[q.id]||{}).s||''}" id="l-${q.id}" onclick="ac(${k})"><small>${k+1}.</small> ${esc(q.s)}${q.n?'<span class="etiket">yeni</span>':''}</div>`).join('')}</div>`;
+  if(BEKLE!==null){const k=BEKLE;BEKLE=null;const img=document.querySelector('#sayfa img');const go=()=>ac(k);img.complete?setTimeout(go,30):img.addEventListener('load',go,{once:true})}
+  else{kapat();window.scrollTo(0,0)}
+}
+function git(i){if(i>=0&&i<YS.length)location.hash=YS[i].p}
+function goster(q){
+  const v=$('vurgu'),[x,y,w,h]=q.b,p=.006;
+  Object.assign(v.style,{left:(x-p)*100+'%',top:(y-p)*100+'%',width:(w+2*p)*100+'%',height:(h+2*p)*100+'%',display:'block'});
+  requestAnimationFrame(()=>{
+    const r=v.getBoundingClientRect(),ust=document.querySelector('header').offsetHeight,alt=window.innerHeight-$('pop').offsetHeight;
+    const hedef=(ust+alt)/2-r.height/2;window.scrollBy({top:r.top-hedef,behavior:'smooth'});
+  });
+}
+function ac(k){
+  AKTIF=k;const q=SAYFA.q[k],r=SON[q.id];
+  document.querySelectorAll('.im.aktif').forEach(e=>e.classList.remove('aktif'));$('m-'+q.id).classList.add('aktif');
+  $('pNo').textContent=adSayfa(SAYFA.p)+' · '+(k+1)+'/'+SAYFA.q.length+(q.n?' · yeni soru':'');$('pKonu').textContent=SAYFA.b;
+  $('pSoru').textContent=q.s;
+  $('pSik').innerHTML=karis(q).map((t,i)=>`<button data-t="${esc(t)}"><b>${'ABCD'[i]}</b><span>${esc(t)}</span></button>`).join('');
+  $('pSik').querySelectorAll('button').forEach(b=>b.onclick=()=>cevapla(b.dataset.t));
+  $('pSonuc').style.display='none';if(r)isle(r.c,false);
+  const son=SAYFA===YS[YS.length-1]&&k===SAYFA.q.length-1;$('bSonraki').textContent=k<SAYFA.q.length-1?'Sonraki ›':(son?'Bitir':'Sonraki sayfa ›');
+  $('bOnceki').disabled=k===0;
+  document.body.classList.add('acik');$('pop').style.display='block';goster(q);
+}
+function isle(sec,yeni){
+  const q=SAYFA.q[AKTIF],dogru=sec===q.d;
+  $('pSik').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.t===q.d)b.classList.add('dogru');else if(b.dataset.t===sec)b.classList.add('yanlis')});
+  const s=$('pSonuc');s.className='sonuc '+(dogru?'D':'Y');s.textContent=dogru?'✓ Doğru':'✗ Yanlış · doğrusu yeşil olan';s.style.display='block';
+}
+function cevapla(sec){
+  const q=SAYFA.q[AKTIF],s=sec===q.d?'D':'Y';SON[q.id]={s,c:sec,t:new Date().toISOString()};kaydet();
+  ['m-','l-'].forEach(p=>{const e=$(p+q.id);e.classList.remove('D','Y');e.classList.add(s)});sayac();isle(sec,true);
+}
+function kapat(){$('pop').style.display='none';document.body.classList.remove('acik');document.querySelectorAll('.im.aktif').forEach(e=>e.classList.remove('aktif'));const v=$('vurgu');if(v)v.style.display='none'}
+$('bKapat').onclick=kapat;
+$('bOnceki').onclick=()=>{AKTIF>0&&ac(AKTIF-1)};
+$('bSonraki').onclick=()=>{if(AKTIF<SAYFA.q.length-1)return ac(AKTIF+1);const i=YS.indexOf(SAYFA);if(i<YS.length-1){BEKLE=0;location.hash=YS[i+1].p}else kapat()};
+document.addEventListener('keydown',e=>{if($('pop').style.display!=='block')return;if(e.key==='Escape')kapat();if(e.key==='ArrowRight')$('bSonraki').click();if(e.key==='ArrowLeft')$('bOnceki').click()});
+function csvHucre(v){v=String(v??'').replace(/[\t\r\n]+/g,' ');return /"/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+$('disa').onclick=()=>{
+  const satir=[['Not','Sayfa','Konu','Soru no','Soru','Doğru cevap','Verilen cevap','Sonuç','Yeni soru','İşaretlenme']];
+  TUM.forEach(q=>{const r=SON[q.id];satir.push([q.sayfa[0]==='a'?'isg 1':'isg 2',parseInt(q.sayfa.slice(2)),q.konu,q.sira,q.s,q.d,r?r.c:'',r?(r.s==='D'?'Doğru':'Yanlış'):'Sorulmadı',q.n?'Evet':'',r?new Date(r.t).toLocaleString('tr-TR'):''])});
+  const metin='﻿'+satir.map(s=>s.map(csvHucre).join('\t')).join('\r\n');
+  const buf=new Uint8Array(metin.length*2);for(let i=0;i<metin.length;i++){const c=metin.charCodeAt(i);buf[2*i]=c&255;buf[2*i+1]=c>>8}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'text/csv;charset=utf-16le'}));
+  a.download='yanlis-sikli-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+};
+$('sifir').onclick=()=>{$('onay').style.display='flex'};$('oHayir').onclick=()=>{$('onay').style.display='none'};
+$('oEvet').onclick=()=>{SON={};kaydet();$('onay').style.display='none';sayac();rota()};
+function rota(){const h=decodeURIComponent(location.hash.slice(1));if(!h){kapat();return dizin()}sayfaAc(h)}
+window.addEventListener('hashchange',rota);sayac();rota();
+</script>
+</body>
+</html>
