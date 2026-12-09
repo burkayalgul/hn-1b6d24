@@ -81,7 +81,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const adSayfa=p=>(p[0]==='a'?'isg 1 · s.':'isg 2 · s.')+parseInt(p.slice(2));
 function sayac(){let d=0,y=0;TUM.forEach(q=>{const s=SON[q.id];if(s&&s.s==='D')d++;else if(s&&s.s==='Y')y++});$('sD').textContent='✓ '+d;$('sY').textContent='✗ '+y;$('sK').textContent=(TUM.length-d-y)+' kaldı'}
-function karis(q){let h=0;for(const c of q.id)h=(h*31+c.charCodeAt(0))>>>0;const a=[q.d,...q.o];for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function karis(q){const a=[...q.o];a.splice(q.k,0,q.d);return a}
 function dizin(){
   const grup=h=>YS.filter(s=>s.p[0]===h).map(s=>{let d=0,y=0;s.q.forEach(q=>{const r=SON[q.id];if(r&&r.s==='D')d++;if(r&&r.s==='Y')y++});const n=s.q.length;
     return `<a class="sk" href="#${s.p}"><b>${adSayfa(s.p)}</b><span>${esc(s.b)}</span><i>${n} soru · ✓${d} ✗${y}</i><div class="bar"><div class="d" style="width:${d/n*100}%"></div><div class="y" style="width:${y/n*100}%"></div></div></a>`}).join('');
@@ -115,15 +115,15 @@ function ac(k){
   $('pSoru').textContent=q.s;
   $('pSik').innerHTML=karis(q).map((t,i)=>`<button data-t="${esc(t)}"><b>${'ABCD'[i]}</b><span>${esc(t)}</span></button>`).join('');
   $('pSik').querySelectorAll('button').forEach(b=>b.onclick=()=>cevapla(b.dataset.t));
-  $('pSonuc').style.display='none';if(r)isle(r.c,false);
+  $('pSonuc').style.display='none';if(r)isle(r.c,false,r.s);
   const son=SAYFA===YS[YS.length-1]&&k===SAYFA.q.length-1;$('bSonraki').textContent=k<SAYFA.q.length-1?'Sonraki ›':(son?'Bitir':'Sonraki sayfa ›');
   $('bOnceki').disabled=k===0;
   document.body.classList.add('acik');$('pop').style.display='block';goster(q);
 }
-function isle(sec,yeni){
-  const q=SAYFA.q[AKTIF],dogru=sec===q.d;
+function isle(sec,yeni,durum){
+  const q=SAYFA.q[AKTIF],dogru=durum?durum==='D':sec===q.d;
   $('pSik').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.t===q.d)b.classList.add('dogru');else if(b.dataset.t===sec)b.classList.add('yanlis')});
-  const s=$('pSonuc');s.className='sonuc '+(dogru?'D':'Y');s.textContent=dogru?'✓ Doğru':'✗ Yanlış · doğrusu yeşil olan';s.style.display='block';
+  const s=$('pSonuc');s.className='sonuc '+(dogru?'D':'Y');s.textContent=(dogru?'✓ Doğru':'✗ Yanlış · doğrusu yeşil olan')+(q.nt?' — Not: '+q.nt:'');s.style.display='block';
 }
 function cevapla(sec){
   const q=SAYFA.q[AKTIF],s=sec===q.d?'D':'Y';SON[q.id]={s,c:sec,t:new Date().toISOString()};kaydet();
