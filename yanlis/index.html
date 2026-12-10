@@ -11,7 +11,7 @@
 *{box-sizing:border-box}html,body{margin:0}
 body{overflow-x:hidden;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.45;-webkit-text-size-adjust:100%}
 body.acik{padding-bottom:62vh}
-body.acik .ust h1 small,body.acik #sifir,body.acik #disa{display:none}body.acik .ust h1{flex:1 1 auto}body.acik header{padding:7px 14px}
+body.acik .ust h1 small,body.acik #sifir,body.acik #disa span{display:none}body.acik #disa{padding:5px 9px;font-size:16px}body.acik .ust{flex-wrap:nowrap;gap:6px}body.acik .ust h1{min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.acik .sayac{flex:none}body.acik .ust h1{flex:1 1 auto}body.acik header{padding:7px 14px}
 header{position:sticky;top:0;z-index:20;background:var(--ana);color:#fff;padding:9px 14px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .ust{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1000px;margin:0 auto}
 .ust h1{font-size:16px;margin:0;flex:1 1 100%}.ust h1 a{color:#fff;text-decoration:none}.ust h1 small{display:block;font-weight:400;font-size:12px;opacity:.8}
@@ -59,7 +59,7 @@ h2.bolum{font-size:15px;color:var(--ana);margin:18px 0 8px}
 <header><div class="ust">
   <h1><a href="#">Yanlışlar · Şıklı Tekrar</a><small>8 Aralık ezberinde yanlış yapılanlar + çevresinden yeni sorular</small></h1>
   <div class="sayac"><span id="sD">✓ 0</span><span id="sY">✗ 0</span><span id="sK">0 kaldı</span></div>
-  <button class="btn" id="disa">⇩ Dışa aktar (Excel)</button>
+  <button class="btn" id="disa" title="Dışa aktar (Excel)" aria-label="Dışa aktar (Excel)">⇩<span> Dışa aktar (Excel)</span></button>
   <button class="btn ikincil" id="sifir">Sıfırla</button>
 </div></header>
 <main id="ana"></main>
