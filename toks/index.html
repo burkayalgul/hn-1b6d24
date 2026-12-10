@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Toksikoloji – Şıklı Sorular</title>
+<link rel="icon" href="../ikon-192.png">
+<meta name="theme-color" content="#14504a">
+<style>
+:root{--ana:#14504a;--ana2:#e6f2f0;--zemin:#f3f5f4;--kart:#fff;--yazi:#17211f;--soluk:#5f6c69;--cizgi:#dfe3e1;--dogru:#1a7f37;--dogruz:#dcf7e3;--yanlis:#cf222e;--yanlisz:#ffebe9}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.45;-webkit-text-size-adjust:100%;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--ana);color:#fff;padding:8px 12px calc(8px);flex:none;padding-top:max(8px,env(safe-area-inset-top))}
+.ust{display:flex;align-items:center;gap:8px;max-width:760px;margin:0 auto}
+.ust h1{font-size:15px;margin:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sayac{font-size:12px;font-weight:600;background:rgba(255,255,255,.16);border-radius:20px;padding:3px 9px;white-space:nowrap}
+.ikon{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:9px;padding:6px 9px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sarmal{max-width:760px;margin:0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+.secim{display:flex;gap:8px;margin-bottom:10px}
+.secim select{flex:1 1 auto;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--cizgi);font:15px inherit;font-family:inherit;background:var(--kart);color:inherit}
+.secim button{border:1px solid var(--cizgi);background:var(--kart);color:var(--soluk);border-radius:10px;padding:9px 11px;font:600 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.secim button.acik{background:var(--ana);color:#fff;border-color:var(--ana)}
+.ilerle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--soluk);margin-bottom:8px}
+.cubuk{flex:1 1 auto;height:6px;border-radius:6px;background:#e3e7e5;overflow:hidden}
+.cubuk div{height:100%;background:var(--ana);width:0}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.konu{font-size:12px;color:var(--soluk);display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.soru{font-size:17px;font-weight:650;margin:0 0 12px}
+.sik{display:flex;flex-direction:column;gap:8px}
+.sik button{text-align:left;border:1.5px solid var(--cizgi);background:#fafbfa;border-radius:11px;padding:11px 12px;font:15.5px/1.35 inherit;font-family:inherit;color:inherit;cursor:pointer;display:flex;gap:9px;align-items:flex-start}
+.sik button b{color:var(--soluk);min-width:15px}
+.sik button.dogru{border-color:var(--dogru);background:var(--dogruz)}
+.sik button.dogru b{color:var(--dogru)}
+.sik button.yanlis{border-color:var(--yanlis);background:var(--yanlisz)}
+.sik button.yanlis b{color:var(--yanlis)}
+.sik button:disabled{cursor:default;color:inherit;opacity:1}
+.sonuc{margin-top:10px;font-size:14px;display:none}
+.sonuc b.D{color:var(--dogru)}.sonuc b.Y{color:var(--yanlis)}
+.sonuc .nt{display:block;margin-top:5px;color:var(--soluk);background:var(--ana2);border-radius:9px;padding:7px 9px}
+.araclar{display:flex;gap:8px;margin-top:12px}
+.araclar button{flex:1 1 0;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:11px;padding:11px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.araclar button.not{background:var(--ana2);border-color:#bcd8d3;color:var(--ana)}
+.araclar button.ileri{background:var(--ana);border-color:var(--ana);color:#fff}
+.araclar button:disabled{opacity:.4;cursor:default}
+.bos{text-align:center;color:var(--soluk);padding:40px 10px;font-size:15px}
+.alt{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--soluk)}
+.alt button{border:0;background:none;color:var(--soluk);font:600 13px inherit;font-family:inherit;cursor:pointer;padding:6px 2px;text-decoration:underline}
+/* not penceresi */
+.pencere{position:fixed;inset:0;z-index:50;background:#1d2422;display:none;flex-direction:column}
+.pencere.acik{display:flex}
+.pbaslik{flex:none;display:flex;align-items:center;gap:8px;background:var(--ana);color:#fff;padding:max(8px,env(safe-area-inset-top)) 12px 8px}
+.pbaslik span{flex:1 1 auto;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gorus{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;position:relative}
+.tuval{position:relative;width:100%;margin:auto}
+.tuval img{display:block;width:100%;height:auto}
+.vurgu{position:absolute;border:3px solid #2f6fdb;background:rgba(47,111,219,.14);border-radius:6px;box-shadow:0 0 0 2000px rgba(0,0,0,.08)}
+.onay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;background:rgba(0,0,0,.45);padding:16px}
+.onay div{background:var(--kart);border-radius:14px;padding:16px;max-width:360px}
+.onay p{margin:0 0 12px}.onay .sira{display:flex;gap:8px;justify-content:flex-end}
+.onay button{border:1px solid var(--cizgi);background:var(--kart);border-radius:10px;padding:9px 13px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="ust">
+  <h1>Toksikoloji · Şıklı Sorular</h1>
+  <span class="sayac" id="sayac">0/0</span>
+  <button class="ikon" id="disa" title="Excel'e aktar" aria-label="Excel'e aktar">⇩</button>
+  <button class="ikon" id="sifir" title="Sıfırla" aria-label="Sıfırla">↺</button>
+</div></header>
+
+<main><div class="sarmal">
+  <div class="secim">
+    <select id="sayfaSec" aria-label="Konu seç"></select>
+    <button id="yanlisMod">Yanlışlarım</button>
+  </div>
+  <div class="ilerle"><span id="konum">0/0</span><div class="cubuk"><div id="dolgu"></div></div><span id="skor">✓0 ✗0</span></div>
+  <div id="govde"></div>
+</div></main>
+
+<div class="pencere" id="pencere">
+  <div class="pbaslik">
+    <span id="pAd"></span>
+    <button class="ikon" id="uzak">−</button>
+    <button class="ikon" id="yakin">+</button>
+    <button class="ikon" id="pKapat">Kapat</button>
+  </div>
+  <div class="gorus" id="gorus"><div class="tuval" id="tuval"><img id="pImg" alt="Not sayfası"><div class="vurgu" id="vurgu"></div></div></div>
+</div>
+
+<div class="onay" id="onay"><div>
+  <p>Tüm cevaplar silinsin mi? Önce dışa aktarmak isteyebilirsin.</p>
+  <div class="sira"><button id="oHayir">Vazgeç</button><button id="oEvet" style="color:#cf222e">Sil</button></div>
+</div></div>
+
+<script src="veri.js?v=02bcdef5"></script>
+<script>
+const TS=window.TS, ANAH='toks-sik-v1';
+let SON={};try{SON=JSON.parse(localStorage.getItem(ANAH)||'{}')}catch(e){}
+const kaydet=()=>{try{localStorage.setItem(ANAH,JSON.stringify(SON))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TUM=TS.flatMap(s=>s.q.map(q=>({...q,sayfa:s.p,konu:s.b,w:s.w,h:s.h})));
+const HARF='ABCD';
+const sikla=q=>{const a=[...q.o];a.splice(q.k,0,q.d);return a};
+
+let sayfaF='', yanlisMod=false, LISTE=[], i=0, zoom=1;
+
+function liste(){
+  LISTE=TUM.filter(q=>(!sayfaF||q.sayfa===sayfaF)&&(!yanlisMod||(SON[q.id]||{}).s==='Y'));
+  if(i>=LISTE.length)i=Math.max(0,LISTE.length-1);
+}
+function sayaclar(){
+  let d=0,y=0;TUM.forEach(q=>{const r=SON[q.id];if(r&&r.s==='D')d++;else if(r&&r.s==='Y')y++});
+  $('sayac').textContent=(d+y)+'/'+TUM.length;
+  $('skor').textContent='✓'+d+' ✗'+y;
+  $('konum').textContent=LISTE.length?(i+1)+'/'+LISTE.length:'0/0';
+  $('dolgu').style.width=(LISTE.length?(i+1)/LISTE.length*100:0)+'%';
+}
+function ciz(){
+  liste();sayaclar();
+  if(!LISTE.length){
+    $('govde').innerHTML='<div class="bos">'+(yanlisMod?'Bu seçimde yanlış yaptığın soru yok. 🎉':'Soru yok.')+'</div>';
+    return;
+  }
+  const q=LISTE[i],r=SON[q.id];
+  $('govde').innerHTML=
+    '<div class="kart"><div class="konu"><span>'+esc(q.konu)+'</span><span>'+esc(q.sayfa)+' · '+q.no+'</span></div>'+
+    '<p class="soru">'+esc(q.s)+'</p><div class="sik" id="sik">'+
+    sikla(q).map((t,k)=>'<button data-t="'+esc(t)+'"><b>'+HARF[k]+'</b><span>'+esc(t)+'</span></button>').join('')+
+    '</div><div class="sonuc" id="sonuc"></div>'+
+    '<div class="araclar"><button class="not" id="notBtn">Notu gör</button></div>'+
+    '<div class="araclar"><button id="geri"'+(i?'':' disabled')+'>‹ Önceki</button>'+
+    '<button class="ileri" id="ileri"'+(i<LISTE.length-1?'':' disabled')+'>Sonraki ›</button></div></div>';
+  $('sik').querySelectorAll('button').forEach(b=>b.onclick=()=>cevapla(b.dataset.t));
+  $('notBtn').onclick=notAc;
+  $('geri').onclick=()=>{if(i>0){i--;ciz()}};
+  $('ileri').onclick=()=>{if(i<LISTE.length-1){i++;ciz()}};
+  if(r)goster(r.c,r.s);
+}
+function goster(secilen,durum){
+  const q=LISTE[i];
+  $('sik').querySelectorAll('button').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.t===q.d)b.classList.add('dogru');
+    else if(b.dataset.t===secilen)b.classList.add('yanlis');
+  });
+  const s=$('sonuc');
+  s.innerHTML='<b class="'+durum+'">'+(durum==='D'?'✓ Doğru':'✗ Yanlış — doğrusu yeşil olan')+'</b>'+
+    (q.nt?'<span class="nt">Not: '+esc(q.nt)+'</span>':'');
+  s.style.display='block';
+}
+function cevapla(secilen){
+  const q=LISTE[i],durum=secilen===q.d?'D':'Y';
+  SON[q.id]={s:durum,c:secilen,t:new Date().toISOString()};kaydet();
+  goster(secilen,durum);sayaclar();
+}
+/* not penceresi */
+function notAc(){
+  const q=LISTE[i];zoom=1;
+  $('pAd').textContent=q.konu;
+  $('pImg').src='img/'+q.sayfa+'.jpg';
+  $('tuval').style.width='100%';
+  const [x,y,w,h]=q.b,p=.008;
+  Object.assign($('vurgu').style,{left:(x-p)*100+'%',top:(y-p)*100+'%',width:(w+2*p)*100+'%',height:(h+2*p)*100+'%'});
+  $('pencere').classList.add('acik');
+  const git=()=>{
+    const g=$('gorus'),v=$('vurgu');
+    g.scrollTop=Math.max(0,v.offsetTop-g.clientHeight/2+v.offsetHeight/2);
+    g.scrollLeft=Math.max(0,v.offsetLeft-g.clientWidth/2+v.offsetWidth/2);
+  };
+  const im=$('pImg');
+  if(im.complete&&im.naturalWidth)requestAnimationFrame(git);
+  else im.onload=()=>requestAnimationFrame(git);
+}
+function olcek(k){
+  const g=$('gorus'),v=$('vurgu'),oranY=(g.scrollTop+g.clientHeight/2)/g.scrollHeight;
+  zoom=Math.min(5,Math.max(1,zoom*k));
+  $('tuval').style.width=(zoom*100)+'%';
+  requestAnimationFrame(()=>{
+    g.scrollTop=Math.max(0,v.offsetTop-g.clientHeight/2+v.offsetHeight/2);
+    g.scrollLeft=Math.max(0,v.offsetLeft-g.clientWidth/2+v.offsetWidth/2);
+  });
+}
+$('yakin').onclick=()=>olcek(1.5);
+$('uzak').onclick=()=>olcek(1/1.5);
+$('pKapat').onclick=()=>$('pencere').classList.remove('acik');
+/* seçim */
+$('sayfaSec').innerHTML='<option value="">Tüm konular ('+TUM.length+' soru)</option>'+
+  TS.map(s=>'<option value="'+s.p+'">'+esc(s.b)+' ('+s.q.length+')</option>').join('');
+$('sayfaSec').onchange=e=>{sayfaF=e.target.value;i=0;ciz()};
+$('yanlisMod').onclick=()=>{
+  yanlisMod=!yanlisMod;i=0;
+  $('yanlisMod').classList.toggle('acik',yanlisMod);
+  ciz();
+};
+document.addEventListener('keydown',e=>{
+  if($('pencere').classList.contains('acik')){if(e.key==='Escape')$('pKapat').click();return}
+  if(e.key==='ArrowRight'&&i<LISTE.length-1){i++;ciz()}
+  if(e.key==='ArrowLeft'&&i>0){i--;ciz()}
+});
+/* dışa aktarma */
+function hucre(v){v=String(v==null?'':v).replace(/[\t\r\n]+/g,' ');return /"/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+$('disa').onclick=()=>{
+  const satir=[['Sayfa','Konu','Soru','Doğru cevap','Verilen cevap','Sonuç','Zaman']];
+  TUM.forEach(q=>{const r=SON[q.id];
+    satir.push([q.sayfa,q.konu,q.s,q.d,r?r.c:'',r?(r.s==='D'?'Doğru':'Yanlış'):'Cevaplanmadı',r?new Date(r.t).toLocaleString('tr-TR'):''])});
+  const metin='﻿'+satir.map(s=>s.map(hucre).join('\t')).join('\r\n');
+  const buf=new Uint8Array(metin.length*2);
+  for(let k=0;k<metin.length;k++){const c=metin.charCodeAt(k);buf[2*k]=c&255;buf[2*k+1]=c>>8}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([buf],{type:'text/csv;charset=utf-16le'}));
+  a.download='toks-sikli-'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+};
+$('sifir').onclick=()=>{$('onay').style.display='flex'};
+$('oHayir').onclick=()=>{$('onay').style.display='none'};
+$('oEvet').onclick=()=>{SON={};kaydet();$('onay').style.display='none';i=0;ciz()};
+ciz();
+</script>
+</body>
+</html>
